@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Market</title>
+  <style>
+    * { margin: 0; padding: 0; }
+    html, body { overflow: hidden; width: 100%; height: 100%; background: #000; }
+    canvas { display: block; }
+    #prompt {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.4);
+      cursor: pointer;
+      z-index: 10;
+    }
+    #prompt span {
+      color: #fff;
+      font-family: system-ui, sans-serif;
+      font-size: 1.4rem;
+      padding: 1rem 2rem;
+      background: rgba(0,0,0,0.6);
+      border-radius: 8px;
+    }
+    #prompt.hidden { display: none; }
+    #loading {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1a1a1a;
+      z-index: 20;
+      transition: opacity 0.4s;
+    }
+    #loading.done {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #loading span {
+      color: #aaa;
+      font-family: system-ui, sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.05em;
+    }
+    #crosshair {
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.5);
+      pointer-events: none;
+      z-index: 5;
+    }
+    #label {
+      position: fixed;
+      top: calc(50% + 16px);
+      left: 50%;
+      transform: translateX(-50%);
+      color: #fff;
+      font-family: system-ui, sans-serif;
+      font-size: 0.85rem;
+      padding: 2px 8px;
+      background: rgba(0,0,0,0.6);
+      border-radius: 4px;
+      pointer-events: none;
+      z-index: 5;
+    }
+    #label:empty { display: none; }
+
+    /* Mobile controls */
+    #joystick-area {
+      display: none;
+      position: fixed;
+      left: 24px;
+      bottom: 24px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      border: 2px solid rgba(255,255,255,0.25);
+      z-index: 15;
+      touch-action: none;
+    }
+    #joystick-knob {
+      position: absolute;
+      top: 50%; left: 50%;
+      margin: -20px 0 0 -20px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.4);
+    }
+    #look-area {
+      display: none;
+      position: fixed;
+      right: 0;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      z-index: 14;
+      touch-action: none;
+    }
+    .mobile.active #joystick-area,
+    .mobile.active #look-area { display: block; }
+    .mobile #crosshair,
+    .mobile #label { display: none; }
+  </style>
+</head>
+<body>
+  <div id="loading"><span>Loading...</span></div>
+  <div id="joystick-area"><div id="joystick-knob"></div></div>
+  <div id="look-area"></div>
+  <div id="crosshair"></div>
+  <div id="label"></div>
+  <div id="prompt"><span>Click to look around</span></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

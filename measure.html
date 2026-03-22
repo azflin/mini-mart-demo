@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Measure Models</title></head>
+<body><pre id="out">Loading...</pre>
+<script type="module">
+import * as THREE from '/node_modules/three/build/three.module.js';
+import { GLTFLoader } from '/node_modules/three/examples/jsm/loaders/GLTFLoader.js';
+
+const names = [
+  'wall','wall-corner','wall-window','wall-door-rotate','floor','column',
+  'fence','fence-door-rotate','shelf-bags','shelf-boxes','shelf-end',
+  'freezer','freezers-standing','display-bread','display-fruit',
+  'cash-register','shopping-cart','shopping-basket','bottle-return','character-employee'
+];
+
+const loader = new GLTFLoader();
+const results = [];
+
+for (const name of names) {
+  const gltf = await loader.loadAsync(`/assets/models/${name}.glb`);
+  const box = new THREE.Box3().setFromObject(gltf.scene);
+  const size = new THREE.Vector3();
+  box.getSize(size);
+  results.push(`${name.padEnd(25)} size: ${size.x.toFixed(3)} x ${size.y.toFixed(3)} x ${size.z.toFixed(3)}   min: (${box.min.x.toFixed(3)}, ${box.min.y.toFixed(3)}, ${box.min.z.toFixed(3)})  max: (${box.max.x.toFixed(3)}, ${box.max.y.toFixed(3)}, ${box.max.z.toFixed(3)})`);
+}
+
+document.getElementById('out').textContent = results.join('\n');
+</script></body></html>
